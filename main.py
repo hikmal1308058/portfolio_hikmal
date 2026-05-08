@@ -1,3 +1,4 @@
+import os
 from flask import Flask, render_template, request, jsonify
 from app.database import init_db, get_all_projects, get_all_research, save_message
 
@@ -83,5 +84,7 @@ def api_health():
 if __name__ == "__main__":
     init_db()
     print("✓ Database diinisialisasi")
-    print("✓ Server berjalan di http://localhost:8000")
-    app.run(host="0.0.0.0", port=8000, debug=True)
+    port = int(os.environ.get("PORT", 8000))
+    debug = os.environ.get("FLASK_ENV") == "development"
+    print(f"✓ Server berjalan di http://0.0.0.0:{port}")
+    app.run(host="0.0.0.0", port=port, debug=debug)
