@@ -1,0 +1,246 @@
+{% extends "base.html" %}
+{% block title %}Hikmal Herdiansyah | AI Engineer & Researcher{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="min-h-screen flex flex-col items-center justify-center px-6 relative pt-16">
+    <!-- Animated background grid -->
+    <div class="absolute inset-0 overflow-hidden opacity-10 pointer-events-none" style="background-image: linear-gradient(rgba(207,188,255,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(207,188,255,0.3) 1px, transparent 1px); background-size: 60px 60px;"></div>
+
+    <div class="max-w-5xl mx-auto text-center relative z-10">
+        <!-- Status badge -->
+        <div class="inline-flex items-center gap-2 glass px-4 py-2 rounded-full mb-8 reveal">
+            <span class="pulse-dot w-2 h-2 rounded-full bg-secondary"></span>
+            <span class="text-xs font-label text-secondary tracking-widest uppercase">Available for Hire</span>
+        </div>
+
+        <!-- Main headline -->
+        <h1 class="font-headline font-bold mb-6 reveal" style="font-size: clamp(2.5rem, 8vw, 5rem); line-height: 1.1; letter-spacing: -0.02em;">
+            <span class="text-on-surface">Hikmal</span>
+            <br/>
+            <span class="gradient-text">Herdiansyah</span>
+        </h1>
+
+        <!-- Role title -->
+        <div class="flex items-center justify-center gap-3 mb-6 reveal">
+            <div class="h-px w-12 bg-gradient-to-r from-transparent to-primary/50"></div>
+            <span class="text-xs font-label text-primary tracking-widest uppercase">AI Engineer & Deep Learning Researcher</span>
+            <div class="h-px w-12 bg-gradient-to-l from-transparent to-primary/50"></div>
+        </div>
+
+        <!-- Bio -->
+        <p class="text-on-surface/60 text-lg max-w-2xl mx-auto mb-10 leading-relaxed reveal">
+            Membangun sistem kecerdasan buatan yang berada di persimpangan antara 
+            <span class="text-primary">pembelajaran mendalam</span> dan 
+            <span class="text-secondary">komputasi organik</span>. 
+            Berspesialisasi dalam arsitektur neural, visi komputer, dan NLP untuk bahasa Indonesia.
+        </p>
+
+        <!-- CTAs -->
+        <div class="flex flex-col sm:flex-row gap-4 justify-center mb-16 reveal">
+            <a href="#projects" class="btn-primary px-8 py-3 rounded-xl font-label font-medium tracking-wide text-sm flex items-center justify-center gap-2">
+                <span class="material-symbols-outlined text-base">rocket_launch</span>
+                Lihat Proyek
+            </a>
+            <a href="/research" class="btn-ghost px-8 py-3 rounded-xl font-label font-medium tracking-wide text-sm flex items-center justify-center gap-2">
+                <span class="material-symbols-outlined text-base">science</span>
+                Riset Saya
+            </a>
+        </div>
+
+        <!-- Stats -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto reveal">
+            {% set stats = [
+                ("12+", "Proyek Selesai", "terminal"),
+                ("4", "Paper Dipublikasi", "article"),
+                ("229+", "Total Sitasi", "format_quote"),
+                ("3+", "Tahun Pengalaman", "calendar_today")
+            ] %}
+            {% for val, label, icon in stats %}
+            <div class="card p-4 text-center">
+                <span class="material-symbols-outlined text-secondary text-2xl mb-2 block">{{ icon }}</span>
+                <div class="font-headline font-bold text-2xl gradient-text">{{ val }}</div>
+                <div class="text-xs font-label text-on-surface/40 tracking-wider mt-1">{{ label }}</div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-40">
+        <span class="text-xs font-label text-on-surface tracking-widest">SCROLL</span>
+        <div class="w-px h-8 bg-gradient-to-b from-on-surface/50 to-transparent"></div>
+    </div>
+</section>
+
+<!-- PROJECTS SECTION -->
+<section id="projects" class="py-stack-lg px-6">
+    <div class="max-w-7xl mx-auto">
+        <!-- Section header -->
+        <div class="flex items-end justify-between mb-12 reveal">
+            <div>
+                <div class="section-label mb-3">// Portofolio</div>
+                <h2 class="font-headline font-bold text-on-surface" style="font-size: clamp(1.8rem, 4vw, 2.5rem);">
+                    Proyek <span class="gradient-text">Terpilih</span>
+                </h2>
+            </div>
+            <a href="#" class="text-xs font-label text-secondary tracking-wider hover:text-primary transition-colors hidden md:block">
+                Lihat Semua →
+            </a>
+        </div>
+
+        <!-- Projects grid -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for project in projects %}
+            <div class="card p-6 flex flex-col gap-4 reveal group" style="transition-delay: {{ loop.index0 * 80 }}ms;">
+                <!-- Header -->
+                <div class="flex items-start justify-between">
+                    <div class="w-10 h-10 rounded-lg bg-primary-container/30 flex items-center justify-center border border-primary/20">
+                        <span class="material-symbols-outlined text-primary text-xl">
+                            {% if 'Vision' in project.title %}visibility
+                            {% elif 'LLM' in project.title or 'Language' in project.title %}psychology
+                            {% elif 'Reinforcement' in project.title %}trending_up
+                            {% elif 'Sentiment' in project.title %}sentiment_satisfied
+                            {% elif 'Distributed' in project.title or 'Pipeline' in project.title %}hub
+                            {% else %}memory{% endif %}
+                        </span>
+                    </div>
+                    <div class="flex gap-2">
+                        {% if project.github_url %}
+                        <a href="{{ project.github_url }}" target="_blank" class="text-on-surface/30 hover:text-primary transition-colors" title="GitHub">
+                            <span class="material-symbols-outlined text-lg">code</span>
+                        </a>
+                        {% endif %}
+                        {% if project.demo_url %}
+                        <a href="{{ project.demo_url }}" target="_blank" class="text-on-surface/30 hover:text-secondary transition-colors" title="Demo">
+                            <span class="material-symbols-outlined text-lg">open_in_new</span>
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Status -->
+                <span class="chip-purple w-fit text-xs font-label">
+                    {{ '🔬 Research' if project.status == 'research' else '✅ Active' }}
+                </span>
+
+                <!-- Content -->
+                <div class="flex-1">
+                    <h3 class="font-headline font-semibold text-on-surface mb-2">{{ project.title }}</h3>
+                    <p class="text-on-surface/50 text-sm leading-relaxed">{{ project.description }}</p>
+                </div>
+
+                <!-- Tags -->
+                <div class="flex flex-wrap gap-2 pt-2 border-t border-white/5">
+                    {% for tag in project.tags_list[:4] %}
+                    <span class="chip">{{ tag }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- SKILLS PREVIEW SECTION -->
+<section class="py-stack-lg" style="background: rgba(12,15,15,0.4);">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-12 reveal">
+            <div class="section-label mb-3">// Tech Stack</div>
+            <h2 class="font-headline font-bold text-on-surface" style="font-size: clamp(1.8rem, 4vw, 2.5rem);">
+                Keahlian <span class="gradient-text">Teknis</span>
+            </h2>
+        </div>
+
+        <!-- Skill categories -->
+        <div class="grid md:grid-cols-3 gap-6 reveal">
+            {% set skill_groups = [
+                ("Deep Learning", "psychology", [
+                    ("PyTorch", 95), ("TensorFlow", 88), ("Transformers", 92), ("CUDA", 80)
+                ]),
+                ("MLOps & Infra", "hub", [
+                    ("Docker/K8s", 85), ("MLflow", 88), ("Ray", 82), ("FastAPI", 90)
+                ]),
+                ("Data & Research", "science", [
+                    ("NumPy/Pandas", 95), ("Spark", 78), ("SQL", 88), ("LaTeX", 85)
+                ]),
+            ] %}
+            {% for name, icon, skills in skill_groups %}
+            <div class="card p-6">
+                <div class="flex items-center gap-3 mb-5">
+                    <span class="material-symbols-outlined text-secondary text-2xl">{{ icon }}</span>
+                    <h3 class="font-headline font-semibold text-on-surface">{{ name }}</h3>
+                </div>
+                <div class="flex flex-col gap-3">
+                    {% for skill, pct in skills %}
+                    <div>
+                        <div class="flex justify-between mb-1">
+                            <span class="text-xs font-label text-on-surface/70">{{ skill }}</span>
+                            <span class="text-xs font-label text-secondary">{{ pct }}%</span>
+                        </div>
+                        <div class="h-1 bg-white/5 rounded-full overflow-hidden">
+                            <div class="h-full rounded-full bg-gradient-to-r from-primary-container to-secondary" style="width: {{ pct }}%; transition: width 1.5s ease;"></div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="text-center mt-8 reveal">
+            <a href="/skills" class="btn-ghost px-6 py-3 rounded-xl font-label font-medium tracking-wide text-sm inline-flex items-center gap-2">
+                <span class="material-symbols-outlined text-base">explore</span>
+                Lihat Semua Keahlian
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT CTA -->
+<section class="py-stack-lg px-6">
+    <div class="max-w-4xl mx-auto">
+        <div class="card p-10 text-center reveal" style="background: linear-gradient(135deg, rgba(98,0,234,0.1), rgba(0,190,164,0.05)); border-color: rgba(207,188,255,0.15);">
+            <div class="section-label mb-4">// Kolaborasi</div>
+            <h2 class="font-headline font-bold text-3xl text-on-surface mb-4">
+                Siap Bekerja Sama?
+            </h2>
+            <p class="text-on-surface/50 max-w-xl mx-auto mb-8">
+                Saya terbuka untuk peluang penelitian, konsultasi AI, dan proyek kolaboratif. Mari kita bangun sesuatu yang luar biasa bersama.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="/contact" class="btn-primary px-8 py-3 rounded-xl font-label font-medium tracking-wide text-sm inline-flex items-center justify-center gap-2">
+                    <span class="material-symbols-outlined text-base">mail</span>
+                    Hubungi Saya
+                </a>
+                <a href="/research" class="btn-ghost px-8 py-3 rounded-xl font-label font-medium tracking-wide text-sm inline-flex items-center justify-center gap-2">
+                    <span class="material-symbols-outlined text-base">article</span>
+                    Lihat Riset
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Animate skill bars on scroll
+    const skillBars = document.querySelectorAll('.h-full.rounded-full.bg-gradient-to-r');
+    const barObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.width = entry.target.style.width;
+            }
+        });
+    }, { threshold: 0.5 });
+    skillBars.forEach(bar => {
+        const targetWidth = bar.style.width;
+        bar.style.width = '0%';
+        setTimeout(() => { bar.style.width = targetWidth; }, 300);
+        barObserver.observe(bar);
+    });
+</script>
+{% endblock %}

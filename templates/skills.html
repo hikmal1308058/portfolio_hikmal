@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+{% block title %}Keahlian | Hikmal Herdiansyah{% endblock %}
+
+{% block content %}
+<div class="pt-24 pb-stack-lg px-6 min-h-screen">
+    <div class="max-w-6xl mx-auto">
+
+        <!-- Header -->
+        <div class="mb-16 reveal">
+            <div class="section-label mb-4">// Technical Skills</div>
+            <h1 class="font-headline font-bold text-on-surface mb-4" style="font-size: clamp(2rem, 5vw, 3.5rem);">
+                Keahlian <span class="gradient-text">Teknis</span>
+            </h1>
+            <p class="text-on-surface/50 max-w-2xl leading-relaxed">
+                Stack teknologi yang saya kuasai—dari fondasi matematika hingga deployment produksi skala besar.
+            </p>
+        </div>
+
+        <!-- Main skills grid -->
+        <div class="grid md:grid-cols-2 gap-8 mb-14">
+
+            <!-- Deep Learning -->
+            <div class="card p-6 reveal">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-lg bg-primary-container/20 flex items-center justify-center border border-primary/20">
+                        <span class="material-symbols-outlined text-primary text-xl">psychology</span>
+                    </div>
+                    <h2 class="font-headline font-semibold text-on-surface text-lg">Deep Learning</h2>
+                </div>
+                {% set dl_skills = [
+                    ("PyTorch", 95, "primary"),
+                    ("TensorFlow / Keras", 88, "secondary"),
+                    ("HuggingFace Transformers", 92, "primary"),
+                    ("CUDA / GPU Programming", 80, "secondary"),
+                    ("JAX / Flax", 72, "primary"),
+                    ("ONNX / TensorRT", 78, "secondary"),
+                ] %}
+                <div class="flex flex-col gap-4">
+                    {% for skill, pct, color in dl_skills %}
+                    <div>
+                        <div class="flex justify-between mb-1.5">
+                            <span class="text-sm font-label text-on-surface/70">{{ skill }}</span>
+                            <span class="text-xs font-label text-{{ 'primary' if color == 'primary' else 'secondary' }}">{{ pct }}%</span>
+                        </div>
+                        <div class="h-1.5 bg-white/5 rounded-full overflow-hidden">
+                            <div class="skill-bar h-full rounded-full" data-width="{{ pct }}"
+                                 style="width: 0%; background: linear-gradient(90deg, #6200ea, {% if color == 'secondary' %}#44ddc1{% else %}#cfbcff{% endif %}); transition: width 1.2s cubic-bezier(0.22,1,0.36,1);"></div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- MLOps & Infrastructure -->
+            <div class="card p-6 reveal" style="transition-delay: 80ms;">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-lg bg-secondary-container/10 flex items-center justify-center border border-secondary/20">
+                        <span class="material-symbols-outlined text-secondary text-xl">hub</span>
+                    </div>
+                    <h2 class="font-headline font-semibold text-on-surface text-lg">MLOps & Infrastruktur</h2>
+                </div>
+                {% set mlops_skills = [
+                    ("Docker / Kubernetes", 85, "secondary"),
+                    ("MLflow / Weights & Biases", 88, "primary"),
+                    ("Apache Kafka / Spark", 75, "secondary"),
+                    ("Ray / Dask", 80, "primary"),
+                    ("FastAPI / gRPC", 90, "secondary"),
+                    ("AWS / GCP", 78, "primary"),
+                ] %}
+                <div class="flex flex-col gap-4">
+                    {% for skill, pct, color in mlops_skills %}
+                    <div>
+                        <div class="flex justify-between mb-1.5">
+                            <span class="text-sm font-label text-on-surface/70">{{ skill }}</span>
+                            <span class="text-xs font-label text-{{ 'primary' if color == 'primary' else 'secondary' }}">{{ pct }}%</span>
+                        </div>
+                        <div class="h-1.5 bg-white/5 rounded-full overflow-hidden">
+                            <div class="skill-bar h-full rounded-full" data-width="{{ pct }}"
+                                 style="width: 0%; background: linear-gradient(90deg, {% if color == 'secondary' %}#00bea4{% else %}#6200ea{% endif %}, {% if color == 'secondary' %}#44ddc1{% else %}#cfbcff{% endif %}); transition: width 1.2s cubic-bezier(0.22,1,0.36,1);"></div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Languages -->
+            <div class="card p-6 reveal" style="transition-delay: 160ms;">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-lg bg-primary-container/20 flex items-center justify-center border border-primary/20">
+                        <span class="material-symbols-outlined text-primary text-xl">code</span>
+                    </div>
+                    <h2 class="font-headline font-semibold text-on-surface text-lg">Bahasa Pemrograman</h2>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    {% set langs = [
+                        ("Python", 97, "🐍"), ("C++", 78, "⚡"), ("Rust", 65, "🦀"),
+                        ("Julia", 72, "📊"), ("JavaScript", 75, "🌐"), ("SQL", 88, "🗃️")
+                    ] %}
+                    {% for lang, pct, emoji in langs %}
+                    <div class="glass rounded-lg p-3 flex items-center gap-3">
+                        <span class="text-xl">{{ emoji }}</span>
+                        <div>
+                            <div class="text-sm font-label text-on-surface/80">{{ lang }}</div>
+                            <div class="text-xs font-label text-secondary">{{ pct }}%</div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Research Tools -->
+            <div class="card p-6 reveal" style="transition-delay: 240ms;">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-lg bg-secondary-container/10 flex items-center justify-center border border-secondary/20">
+                        <span class="material-symbols-outlined text-secondary text-xl">science</span>
+                    </div>
+                    <h2 class="font-headline font-semibold text-on-surface text-lg">Research & Data Science</h2>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    {% set tools = [
+                        ("NumPy", 97, "🔢"), ("Pandas", 95, "🐼"), ("Matplotlib", 90, "📈"),
+                        ("Plotly", 85, "📊"), ("SciPy", 88, "🧮"), ("LaTeX", 85, "📝")
+                    ] %}
+                    {% for tool, pct, emoji in tools %}
+                    <div class="glass rounded-lg p-3 flex items-center gap-3">
+                        <span class="text-xl">{{ emoji }}</span>
+                        <div>
+                            <div class="text-sm font-label text-on-surface/80">{{ tool }}</div>
+                            <div class="text-xs font-label text-primary">{{ pct }}%</div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+
+
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Animate skill bars when visible
+    const skillBars = document.querySelectorAll('.skill-bar');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const bar = entry.target;
+                const targetWidth = bar.getAttribute('data-width') + '%';
+                setTimeout(() => { bar.style.width = targetWidth; }, 100);
+                observer.unobserve(bar);
+            }
+        });
+    }, { threshold: 0.3 });
+    skillBars.forEach(bar => observer.observe(bar));
+</script>
+{% endblock %}

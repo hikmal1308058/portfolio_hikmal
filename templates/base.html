@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>{% block title %}Hikmal Herdiansyah | AI Engineer{% endblock %}</title>
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Space+Grotesk:wght@500;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface": "#121414",
+                        "surface-dim": "#121414",
+                        "surface-bright": "#37393a",
+                        "surface-container-lowest": "#0c0f0f",
+                        "surface-container-low": "#1a1c1c",
+                        "surface-container": "#1e2020",
+                        "surface-container-high": "#282a2b",
+                        "surface-container-highest": "#333535",
+                        "on-surface": "#e2e2e2",
+                        "on-surface-variant": "#cbc3d9",
+                        "outline": "#958da2",
+                        "outline-variant": "#494456",
+                        "primary": "#cfbcff",
+                        "on-primary": "#3a0092",
+                        "primary-container": "#6200ea",
+                        "on-primary-container": "#cfbcff",
+                        "secondary": "#44ddc1",
+                        "on-secondary": "#00382f",
+                        "secondary-container": "#00bea4",
+                        "on-secondary-container": "#00463b",
+                        "tertiary": "#c8c6c7",
+                        "background": "#0A0A0B",
+                        "on-background": "#e2e2e2",
+                        "surface-variant": "#333535",
+                        "inverse-primary": "#6e25f6",
+                        "error": "#ffb4ab",
+                    },
+                    borderRadius: {
+                        "sm": "0.25rem",
+                        "DEFAULT": "0.5rem",
+                        "md": "0.75rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px",
+                    },
+                    spacing: {
+                        "unit": "8px",
+                        "gutter": "24px",
+                        "margin": "40px",
+                        "stack-sm": "16px",
+                        "stack-md": "32px",
+                        "stack-lg": "64px",
+                        "container-max": "1440px",
+                    },
+                    fontFamily: {
+                        "headline": ["Montserrat", "sans-serif"],
+                        "body": ["Montserrat", "sans-serif"],
+                        "label": ["Space Grotesk", "sans-serif"],
+                        "mono": ["Space Grotesk", "monospace"],
+                    },
+                },
+            },
+        }
+    </script>
+
+    <style>
+        :root {
+            --primary: #cfbcff;
+            --primary-container: #6200ea;
+            --secondary: #44ddc1;
+            --background: #0A0A0B;
+            --surface: #121414;
+            --on-surface: #e2e2e2;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            background-color: var(--background);
+            color: var(--on-surface);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Neural Background */
+        .neural-bg {
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(98, 0, 234, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(0, 190, 164, 0.06) 0%, transparent 50%),
+                #0A0A0B;
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(18, 20, 20, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .glass-hover:hover {
+            border-color: rgba(207, 188, 255, 0.3);
+            box-shadow: 0 0 20px rgba(98, 0, 234, 0.2);
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Glow effects */
+        .glow-primary { box-shadow: 0 0 20px rgba(98, 0, 234, 0.4); }
+        .glow-secondary { box-shadow: 0 0 20px rgba(68, 221, 193, 0.4); }
+
+        .text-glow-primary { text-shadow: 0 0 20px rgba(98, 0, 234, 0.5); }
+        .text-glow-secondary { text-shadow: 0 0 15px rgba(68, 221, 193, 0.4); }
+
+        /* Gradient text */
+        .gradient-text {
+            background: linear-gradient(135deg, #cfbcff 0%, #44ddc1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: linear-gradient(135deg, #6200ea, #3a0092);
+            color: #cfbcff;
+            border: 1px solid rgba(207, 188, 255, 0.3);
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .btn-primary:hover {
+            transform: scale(1.02) translateY(-1px);
+            box-shadow: 0 0 25px rgba(98, 0, 234, 0.5);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--secondary);
+            border: 1px solid var(--secondary);
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .btn-ghost:hover {
+            background: rgba(68, 221, 193, 0.1);
+            box-shadow: 0 0 15px rgba(68, 221, 193, 0.3);
+            transform: scale(1.02);
+        }
+
+        /* Nav */
+        .nav-link {
+            color: rgba(226, 226, 226, 0.7);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 12px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            padding-bottom: 4px;
+            position: relative;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: var(--secondary);
+        }
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--secondary);
+            box-shadow: 0 0 8px rgba(68, 221, 193, 0.5);
+        }
+
+        /* Cards */
+        .card {
+            background: rgba(18, 20, 20, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 1rem;
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .card:hover {
+            border-color: rgba(207, 188, 255, 0.25);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 20px rgba(98, 0, 234, 0.15);
+        }
+
+        /* Tags / chips */
+        .chip {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 11px;
+            letter-spacing: 0.05em;
+            padding: 3px 10px;
+            border-radius: 9999px;
+            border: 1px solid rgba(68, 221, 193, 0.3);
+            color: var(--secondary);
+            background: rgba(68, 221, 193, 0.06);
+        }
+
+        .chip-purple {
+            border-color: rgba(207, 188, 255, 0.3);
+            color: var(--primary);
+            background: rgba(207, 188, 255, 0.06);
+        }
+
+        /* Input */
+        .input-field {
+            background: rgba(12, 15, 15, 0.8);
+            border: 1px solid rgba(255,255,255,0.08);
+            color: #e2e2e2;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .input-field:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 12px rgba(68, 221, 193, 0.2);
+        }
+        .input-field::placeholder { color: rgba(226, 226, 226, 0.3); }
+
+        /* Scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Section label */
+        .section-label {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 11px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--secondary);
+        }
+
+        /* Animated dots on hero */
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+        .pulse-dot { animation: pulse-dot 2s ease-in-out infinite; }
+
+        /* Scanline for terminal */
+        @keyframes scanline {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100vh); }
+        }
+        .scanline-overlay::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(transparent, rgba(68,221,193,0.1), transparent);
+            animation: scanline 4s linear infinite;
+            pointer-events: none;
+        }
+
+        /* Glitch animation */
+        @keyframes glitch {
+            0%, 90%, 100% { transform: translate(0); filter: none; }
+            92% { transform: translate(-2px, 1px); filter: hue-rotate(90deg); }
+            94% { transform: translate(2px, -1px); filter: hue-rotate(-90deg); }
+            96% { transform: translate(-1px, 2px); }
+        }
+        .glitch:hover { animation: glitch 0.4s; }
+
+        /* Mobile menu */
+        #mobile-menu { display: none; }
+        #mobile-menu.open { display: flex; }
+
+        /* Floating orbs background */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.12;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #0A0A0B; }
+        ::-webkit-scrollbar-thumb { background: rgba(98, 0, 234, 0.4); border-radius: 2px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(207, 188, 255, 0.5); }
+    </style>
+
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="neural-bg min-h-screen">
+
+    <!-- Background orbs -->
+    <div class="orb w-96 h-96 bg-purple-700 top-20 -left-20"></div>
+    <div class="orb w-80 h-80 bg-teal-500 bottom-40 right-0"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="/" class="flex items-center gap-3 group">
+                <div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center glow-primary">
+                    <span class="text-primary font-bold text-sm font-label">HH</span>
+                </div>
+                <span class="font-bold text-on-surface font-headline text-sm hidden sm:block">
+                    Hikmal<span class="text-primary">.</span>dev
+                </span>
+            </a>
+
+            <!-- Desktop Nav -->
+            <div class="hidden md:flex items-center gap-8">
+                <a href="/" class="nav-link {% if request.path == '/' %}active{% endif %}">Beranda</a>
+                <a href="/research" class="nav-link {% if request.path == '/research' %}active{% endif %}">Riset</a>
+                <a href="/skills" class="nav-link {% if request.path == '/skills' %}active{% endif %}">Keahlian</a>
+                <a href="/contact" class="nav-link {% if request.path == '/contact' %}active{% endif %}">Kontak</a>
+            </div>
+
+            <!-- CTA -->
+            <div class="hidden md:flex items-center gap-3">
+                <a href="/contact" class="btn-primary px-4 py-2 rounded-lg text-sm font-label font-medium tracking-wide">
+                    Rekrut Saya
+                </a>
+            </div>
+
+            <!-- Mobile Hamburger -->
+            <button id="hamburger" class="md:hidden text-on-surface p-2" onclick="toggleMobileMenu()">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden flex-col glass border-t border-white/5 px-6 py-4 gap-4">
+            <a href="/" class="nav-link block py-2">Beranda</a>
+            <a href="/research" class="nav-link block py-2">Riset</a>
+            <a href="/skills" class="nav-link block py-2">Keahlian</a>
+            <a href="/contact" class="nav-link block py-2">Kontak</a>
+            <a href="/contact" class="btn-primary px-4 py-2 rounded-lg text-sm font-label text-center mt-2 block">Rekrut Saya</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="relative z-10">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 border-t border-white/5 bg-surface-container-lowest/80 py-10 px-margin">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-6 h-6 rounded bg-primary-container flex items-center justify-center">
+                    <span class="text-primary font-bold text-xs font-label">HH</span>
+                </div>
+                <span class="text-on-surface/50 text-xs font-label">Hikmal Herdiansyah © 2026</span>
+            </div>
+            <div class="flex items-center gap-6">
+                <a href="https://github.com/hikmal1308058" target="_blank" class="text-on-surface/40 hover:text-secondary text-xs font-label tracking-wider transition-colors">GitHub</a>
+                <a href="https://www.linkedin.com/in/hikmal-herdiansyah-17b424309/" target="_blank" class="text-on-surface/40 hover:text-secondary text-xs font-label tracking-wider transition-colors">LinkedIn</a>
+                <a href="https://www.instagram.com/hikmal_herdiansyah13/" target="_blank" class="text-on-surface/40 hover:text-secondary text-xs font-label tracking-wider transition-colors">Instagram</a>
+                <a href="https://www.tiktok.com/@hikmal_herdiansyah13" target="_blank" class="text-on-surface/40 hover:text-secondary text-xs font-label tracking-wider transition-colors">TikTok</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Global JS -->
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('open');
+        }
+
+        // Scroll reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

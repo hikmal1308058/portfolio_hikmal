@@ -1,0 +1,192 @@
+{% extends "base.html" %}
+{% block title %}Kontak | Hikmal Herdiansyah{% endblock %}
+
+{% block content %}
+<div class="pt-24 pb-stack-lg px-6 min-h-screen">
+    <div class="max-w-6xl mx-auto">
+
+        <!-- Header -->
+        <div class="mb-16 text-center reveal">
+            <div class="section-label mb-4">// Get In Touch</div>
+            <h1 class="font-headline font-bold text-on-surface mb-4" style="font-size: clamp(2rem, 5vw, 3.5rem);">
+                Mari <span class="gradient-text">Terhubung</span>
+            </h1>
+            <p class="text-on-surface/50 max-w-xl mx-auto leading-relaxed">
+                Punya ide proyek, peluang kolaborasi, atau sekadar ingin berdiskusi tentang AI? 
+                Pesan Anda selalu disambut.
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-5 gap-8 items-start">
+
+            <!-- Left: Contact Info -->
+            <div class="md:col-span-2 flex flex-col gap-5 reveal">
+
+                <!-- Info cards -->
+                {% set contact_info = [
+                    ("mail", "Email", "hikmalherdiansyah4@gmail.com", "mailto:hikmalherdiansyah4@gmail.com"),
+                    ("location_on", "Lokasi", "Banten, Indonesia 🇮🇩", None),
+                    ("schedule", "Respons", "< 24 jam", None),
+                ] %}
+                {% for icon, label, value, link in contact_info %}
+                <div class="card p-4 flex items-center gap-4">
+                    <div class="w-10 h-10 rounded-lg bg-primary-container/20 flex-shrink-0 flex items-center justify-center border border-primary/20">
+                        <span class="material-symbols-outlined text-primary text-xl">{{ icon }}</span>
+                    </div>
+                    <div>
+                        <div class="text-xs font-label text-on-surface/40 tracking-wider mb-0.5">{{ label }}</div>
+                        {% if link %}
+                        <a href="{{ link }}" class="text-sm font-label text-secondary hover:text-primary transition-colors">{{ value }}</a>
+                        {% else %}
+                        <div class="text-sm font-label text-on-surface/80">{{ value }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+
+                <!-- Social Links -->
+                <div class="card p-5">
+                    <div class="text-xs font-label text-on-surface/40 tracking-wider mb-4">PLATFORM</div>
+                    <div class="flex flex-col gap-3">
+                        {% set socials = [
+                            ("GitHub", "github.com/hikmal1308058", "https://github.com/hikmal1308058", "code"),
+                            ("LinkedIn", "linkedin.com/in/hikmal-herdiansyah", "https://www.linkedin.com/in/hikmal-herdiansyah-17b424309/", "work"),
+                            ("Instagram", "instagram.com/hikmal_herdiansyah13", "https://www.instagram.com/hikmal_herdiansyah13/", "photo_camera"),
+                            ("TikTok", "tiktok.com/@hikmal_herdiansyah13", "https://www.tiktok.com/@hikmal_herdiansyah13", "music_video"),
+                        ] %}
+                        {% for name, handle, url, icon in socials %}
+                        <a href="{{ url }}" target="_blank" class="flex items-center gap-3 group">
+                            <span class="material-symbols-outlined text-on-surface/30 group-hover:text-secondary transition-colors text-lg">{{ icon }}</span>
+                            <div>
+                                <div class="text-xs font-label text-on-surface/60 group-hover:text-on-surface transition-colors">{{ name }}</div>
+                                <div class="text-xs font-label text-on-surface/30">{{ handle }}</div>
+                            </div>
+                        </a>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Availability status -->
+                <div class="card p-5" style="border-color: rgba(68,221,193,0.2);">
+                    <div class="flex items-center gap-3">
+                        <span class="pulse-dot w-3 h-3 rounded-full bg-secondary flex-shrink-0"></span>
+                        <div>
+                            <div class="text-sm font-label text-on-surface/80 font-medium">Tersedia untuk Proyek</div>
+                            <div class="text-xs font-label text-on-surface/40 mt-0.5">Freelance · Riset · Full-time</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Contact Form -->
+            <div class="md:col-span-3 reveal" style="transition-delay: 100ms;">
+                <div class="card p-8">
+                    <h2 class="font-headline font-semibold text-on-surface text-xl mb-6">Kirim Pesan</h2>
+
+                    <!-- Success/Error message -->
+                    <div id="form-message" class="hidden mb-5 p-4 rounded-xl text-sm font-label"></div>
+
+                    <form id="contact-form" class="flex flex-col gap-5">
+                        <!-- Name & Email row -->
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="text-xs font-label text-on-surface/50 tracking-wider block mb-2">NAMA LENGKAP *</label>
+                                <input type="text" id="name" name="name" required
+                                       placeholder="Nama Anda"
+                                       class="input-field w-full px-4 py-3 text-sm"/>
+                            </div>
+                            <div>
+                                <label class="text-xs font-label text-on-surface/50 tracking-wider block mb-2">EMAIL *</label>
+                                <input type="email" id="email" name="email" required
+                                       placeholder="email@domain.com"
+                                       class="input-field w-full px-4 py-3 text-sm"/>
+                            </div>
+                        </div>
+
+                        <!-- Subject -->
+                        <div>
+                            <label class="text-xs font-label text-on-surface/50 tracking-wider block mb-2">SUBJEK *</label>
+                            <select id="subject" name="subject" required class="input-field w-full px-4 py-3 text-sm">
+                                <option value="" disabled selected>Pilih topik...</option>
+                                <option value="Kolaborasi Riset">Kolaborasi Riset</option>
+                                <option value="Proyek Freelance">Proyek Freelance</option>
+                                <option value="Peluang Full-time">Peluang Full-time</option>
+                                <option value="Konsultasi AI">Konsultasi AI</option>
+                                <option value="Pertanyaan Umum">Pertanyaan Umum</option>
+                            </select>
+                        </div>
+
+                        <!-- Message -->
+                        <div>
+                            <label class="text-xs font-label text-on-surface/50 tracking-wider block mb-2">PESAN *</label>
+                            <textarea id="message" name="message" required rows="5"
+                                      placeholder="Ceritakan tentang proyek atau pertanyaan Anda..."
+                                      class="input-field w-full px-4 py-3 text-sm resize-none"></textarea>
+                        </div>
+
+                        <!-- Submit -->
+                        <button type="submit" id="submit-btn"
+                                class="btn-primary px-8 py-3.5 rounded-xl font-label font-medium tracking-wide text-sm flex items-center justify-center gap-2 w-full mt-2">
+                            <span id="btn-icon" class="material-symbols-outlined text-base">send</span>
+                            <span id="btn-text">Kirim Pesan</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    const form = document.getElementById('contact-form');
+    const btn = document.getElementById('submit-btn');
+    const btnText = document.getElementById('btn-text');
+    const btnIcon = document.getElementById('btn-icon');
+    const msgDiv = document.getElementById('form-message');
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        // Loading state
+        btn.disabled = true;
+        btnText.textContent = 'Mengirim...';
+        btnIcon.textContent = 'hourglass_empty';
+
+        const payload = {
+            name: document.getElementById('name').value,
+            email: document.getElementById('email').value,
+            subject: document.getElementById('subject').value,
+            message: document.getElementById('message').value,
+        };
+
+        try {
+            const res = await fetch('/api/contact', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload),
+            });
+            const data = await res.json();
+
+            if (res.ok && data.success) {
+                msgDiv.className = 'mb-5 p-4 rounded-xl text-sm font-label border border-secondary/30 text-secondary bg-secondary/5';
+                msgDiv.textContent = '✓ ' + data.message;
+                form.reset();
+            } else {
+                throw new Error(data.detail || 'Terjadi kesalahan.');
+            }
+        } catch (err) {
+            msgDiv.className = 'mb-5 p-4 rounded-xl text-sm font-label border border-error/30 text-error bg-error/5';
+            msgDiv.textContent = '✕ ' + err.message;
+        } finally {
+            msgDiv.classList.remove('hidden');
+            btn.disabled = false;
+            btnText.textContent = 'Kirim Pesan';
+            btnIcon.textContent = 'send';
+
+            setTimeout(() => { msgDiv.classList.add('hidden'); }, 6000);
+        }
+    });
+</script>
+{% endblock %}
